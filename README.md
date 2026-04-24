@@ -374,9 +374,3 @@ CREATE TABLE veiculos (
     valor DECIMAL(19, 2) NOT NULL
 );
 ```
-
----
-
-## Licença
-
-Este projeto é para fins de demonstração e teste.

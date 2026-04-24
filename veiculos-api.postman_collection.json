@@ -1,0 +1,355 @@
+{
+  "info": {
+    "name": "API Veículos - Cadastro",
+    "description": "Collection para testes da API de Cadastro de Veículos\n\nBase URL: http://localhost:8080\n\n## Endpoints disponíveis:\n- POST /api/veiculos - Criar veículo\n- PUT /api/veiculos/{id} - Atualizar veículo\n- GET /api/veiculos - Listar veículos (paginação)\n- GET /api/veiculos/{id} - Buscar por ID\n- DELETE /api/veiculos/{id} - Excluir veículo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Criar Veículo",
+      "item": [
+        {
+          "name": "Criar veículo - Sucesso",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos"]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Carro novo - Toyota Corolla\",\n  \"marca\": \"TOYOTA\",\n  \"modelo\": \"Corolla\",\n  \"opcionais\": \"Ar condicionado, Vidro elétrico, Trava elétrica\",\n  \"valor\": 120000.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cria um novo veículo no sistema com todos os campos preenchidos"
+          },
+          "response": []
+        },
+        {
+          "name": "Criar veículo - Descrição vazia",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos"]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"\",\n  \"marca\": \"TOYOTA\",\n  \"modelo\": \"Corolla\",\n  \"valor\": 120000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Teste de validação - Descrição vazia deve retornar 400"
+          },
+          "response": []
+        },
+        {
+          "name": "Criar veículo - Valor negativo",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos"]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Carro\",\n  \"marca\": \"TOYOTA\",\n  \"modelo\": \"Corolla\",\n  \"valor\": -1000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Teste de validação - Valor negativo deve retornar 400"
+          },
+          "response": []
+        },
+        {
+          "name": "Criar veículo - Campos obrigatórios",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos"]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Carro básico\",\n  \"marca\": \"FORD\",\n  \"modelo\": \"Ka\",\n  \"valor\": 50000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Criar veículo com apenas campos obrigatórios (opcionais pode ser null)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Atualizar Veículo",
+      "item": [
+        {
+          "name": "Atualizar veículo - Sucesso",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos", "1"]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Carro atualizado - Honda Civic\",\n  \"marca\": \"HONDA\",\n  \"modelo\": \"Civic\",\n  \"opcionais\": \"Bancos de couro, Teto solar\",\n  \"valor\": 95000.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Atualiza os dados de um veículo existente"
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar veículo - Não encontrado",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos", "999"]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Carro\",\n  \"marca\": \"TOYOTA\",\n  \"modelo\": \"Corolla\",\n  \"valor\": 120000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Teste - Atualizar veículo que não existe deve retornar 404"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Listar Veículos",
+      "item": [
+        {
+          "name": "Listar veículos - Padrão",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos"]
+            },
+            "description": "Lista todos os veículos com paginação padrão (page=0, size=20)"
+          },
+          "response": []
+        },
+        {
+          "name": "Listar veículos - Com paginação",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos?page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Lista veículos com paginação customizada"
+          },
+          "response": []
+        },
+        {
+          "name": "Listar veículos - Com ordenação",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos?page=0&size=10&sort=descricao,asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "descricao,asc"
+                }
+              ]
+            },
+            "description": "Lista veículos com ordenação por descrição"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Buscar Veículo por ID",
+      "item": [
+        {
+          "name": "Buscar veículo por ID - Sucesso",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos", "1"]
+            },
+            "description": "Busca um veículo específico pelo ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar veículo por ID - Não encontrado",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos", "999"]
+            },
+            "description": "Teste - Buscar veículo que não existe deve retornar 404"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Excluir Veículo",
+      "item": [
+        {
+          "name": "Excluir veículo - Sucesso",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos", "1"]
+            },
+            "description": "Exclui um veículo do sistema (retorna 204)"
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir veículo - Não encontrado",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/veiculos/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "veiculos", "999"]
+            },
+            "description": "Teste - Excluir veículo que não existe deve retornar 404"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Documentação",
+      "item": [
+        {
+          "name": "Swagger UI",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/swagger-ui.html",
+              "host": ["{{baseUrl}}"],
+              "path": ["swagger-ui.html"]
+            },
+            "description": "Interface visual do Swagger"
+          },
+          "response": []
+        },
+        {
+          "name": "OpenAPI JSON",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api-docs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api-docs"]
+            },
+            "description": "Especificação OpenAPI em JSON"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
